@@ -5,7 +5,7 @@ This project simulates a botnet performing a Distributed Denial of Service (DDoS
 ## Demo Video
 Below is a demonstration of the botnet attack against our unprotected target:
 
-https://github.com/Erik0810/BotnetDemo/raw/main/demo-videos/no-waf-demo.mp4
+[Demo video coming soon on YouTube]
 
 The video shows how the simulated botnet overwhelms the target application when no WAF protection is in place.
 
@@ -93,7 +93,7 @@ docker run -d \
   --name waf \
   --network juice-net \
   -p 8080:80 \
-  -v /c/Users/erikk/desktop/in4210_botnet/nginx-conf/juice-shop.conf:/etc/nginx/conf.d/juice-shop.conf:ro \
+  -v $(pwd)/nginx-conf/default.conf:/etc/nginx/conf.d/default.conf:ro \
   owasp/modsecurity-crs:4.19.0-nginx-alpine-202510180710
 ```
 
