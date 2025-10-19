@@ -5,7 +5,7 @@ This project simulates a botnet performing a Distributed Denial of Service (DDoS
 ## Demo Video
 Below is a demonstration of the botnet attack against our unprotected target:
 
-[Demo video coming soon on YouTube]
+[▶️ Watch Demo Video](https://youtu.be/Pp-1xalnz6Y)
 
 The video shows how the simulated botnet overwhelms the target application when no WAF protection is in place.
 
