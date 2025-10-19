@@ -19,7 +19,7 @@ Pull the required Docker images:
 docker pull bkimminich/juice-shop
 
 # Pull OWASP ModSecurity image
-docker pull owasp/modsecurity-crs:4.19.0-nginx-alpine-202510180710 (or latest version)
+docker pull owasp/modsecurity-crs:4.19.0-nginx-alpine-202510180710
 ```
 
 ### Load Testing Tool
@@ -86,15 +86,10 @@ docker network connect juice-net juice-shop-waf
 ```
 
 ### WAF Configuration
-Start the WAF connected to juice-net:
+Start the WAF with docker compose to bind it to juice shop:
 
 ```bash
-docker run -d \
-  --name waf \
-  --network juice-net \
-  -p 8080:80 \
-  -v $(pwd)/nginx-conf/default.conf:/etc/nginx/conf.d/default.conf:ro \
-  owasp/modsecurity-crs:4.19.0-nginx-alpine-202510180710
+docker-compose up -d
 ```
 
 ### Testing the Setup
