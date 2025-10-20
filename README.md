@@ -1,13 +1,15 @@
 # Botnet Simulation and DDoS Attack Demonstration
 
-This project simulates a botnet performing a Distributed Denial of Service (DDoS) attack in a controlled environment, targeting OWASP Juice Shop as the victim application. Using Locust, we simulate multiple compromised machines (bots) in the botnet, each contributing to the DDoS attack. The demonstration includes both an unprotected setup and a protected version using a Web Application Firewall (WAF), showing how botnets can be mitigated in real-world scenarios. This educational setup helps understand botnet mechanics, DDoS attack patterns, and defense strategies.
+This project simulates a botnet performing a Distributed Denial of Service (DDoS) attack in a controlled environment, targeting OWASP Juice Shop as the victim application. Using Locust, we simulate multiple compromised machines (bots) in the botnet, each contributing to the DDoS attack. The demonstration includes both an unprotected setup and a protected version using a simplified Web Application Firewall (WAF), showing how automated attacks can be mitigated in real-world scenarios.
 
 ## Demo Video
-Below is a demonstration of the botnet attack against our unprotected target:
+The first video shows how the simulated botnet overwhelms the target application when no WAF protection is in place.
 
 [▶️ Watch Demo Video](https://youtu.be/Pp-1xalnz6Y)
 
-The video shows how the simulated botnet overwhelms the target application when no WAF protection is in place.
+The video below shows the result of our attack with the WAF activated
+
+YT Video Placeholder
 
 ## Prerequisites
 
@@ -18,8 +20,8 @@ Pull the required Docker images:
 # Pull OWASP Juice Shop image
 docker pull bkimminich/juice-shop
 
-# Pull OWASP ModSecurity image
-docker pull owasp/modsecurity-crs:4.19.0-nginx-alpine-202510180710
+# Pull OpenResty (nginx with Lua) image
+docker pull openresty/openresty:alpine
 ```
 
 ### Load Testing Tool
@@ -53,7 +55,7 @@ locust -f locustfile.py --host http://127.0.0.1:3000
 Expected output:
 ```
 [2025-10-19 12:16:55,400] DESKTOP-5TEHFMG/INFO/locust.main: Starting Locust 2.41.6
-[2025-10-19 12:16:55,400] DESKTOP-5TEHFMG/INFO/locust.main: Starting web interface at http://localhost:8089, press enter to open your default browser.
+[2025-10-19 12:16:55,400] DESKTOP-5TEHFMG/INFO/locust.main: Starting web interface at http://localhost:8089
 ```
 
 Use the Locust web UI to control your botnet:
@@ -63,40 +65,47 @@ Use the Locust web UI to control your botnet:
 
 The Docker container dashboard can be used to monitor the impact of the botnet attack on system resources.
 
-## Part 2: WAF Protection Setup (Work in Progress)
+## Part 2: Web Application Firewall Protection Setup
 
-### Protected Version Setup
-Run the WAF-protected version on port 3001:
+### Starting the Protected Setup
+The protected setup uses docker-compose to run both Juice Shop and a simplified WAF. This WAF focuses specifically on bot detection and mitigation, demonstrating core concepts of application-layer filtering and protection.
 
-```bash
-docker run -d \
-  --name juice-shop-waf \
-  --cpus="2" \
-  --memory="2g" \
-  -p 3001:3000 \
-  bkimminich/juice-shop
-```
-
-### Network Configuration
-Create and connect juice-shop-waf to a dedicated Docker network:
-
+1. Create the Docker network so the WAF can redirect to the web app:
 ```bash
 docker network create juice-net
-docker network connect juice-net juice-shop-waf
 ```
 
-### WAF Configuration
-Start the WAF with docker compose to bind it to juice shop:
-
+2. Start the protected setup:
 ```bash
 docker-compose up -d
 ```
 
-### Testing the Setup
-Test the connection between WAF and juice-shop-waf:
+This will start:
+- Juice Shop container (protected behind WAF)
+- WAF container (exposed on port 8080) with bot detection rules
 
+### Testing the Protection
+
+1. Access the protected application in your browser:
+```
+http://localhost:8080
+```
+This should work normally as browser traffic is allowed.
+
+2. Run the botnet simulation:
 ```bash
-winpty docker exec -it waf curl http://juice-shop-waf:3000
+locust -f locustfile.py --host http://localhost:8080
 ```
 
-To demonstrate the WAF's effectiveness against the botnet attack, direct the simulated botnet traffic to port 8080 instead of port 3000. This will show how the WAF can protect against distributed attacks by filtering and rate limiting the malicious traffic from the botnet.
+The WAF will:
+1. Detect requests with python-requests in the User-Agent
+2. Add the attacking IP to a blocklist
+3. Block all future requests from that IP
+4. Keep the application accessible to normal browser traffic
+
+You can monitor the WAF logs to see blocked requests:
+```bash
+docker logs waf
+```
+
+While this is a simplified WAF focused on bot protection, it demonstrates fundamental WAF concepts like application-layer filtering, IP blocking, and maintaining legitimate user access during attacks. For production environments, you would typically use a full-featured WAF with additional protections against SQL injection, XSS, and other OWASP Top 10 vulnerabilities.

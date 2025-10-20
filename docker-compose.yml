@@ -1,25 +1,26 @@
 services:
+  juice-shop:
+    image: bkimminich/juice-shop
+    container_name: juice-shop-waf
+    networks:
+      - juice-net
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+    restart: unless-stopped
+    
   waf:
-    image: owasp/modsecurity-crs:4.19.0-nginx-alpine-202510180710
+    image: openresty/openresty:alpine
     container_name: waf
     networks:
       - juice-net
     ports:
-      - "8080:8080"
-    environment:
-      - BACKEND=http://juice-shop-waf:3000
-      - PORT=8080
-      - PROXY=1
-      - MODSEC_RULE_ENGINE=On
-      # Enable paranoia level 2 for stricter rules
-      - PARANOIA=2
-      # Enable rate limiting
-      - MODSEC_RULE_SET=1
-      # Set lower anomaly scoring threshold
-      - ANOMALY_INBOUND=10
-      # Enable bot detection
-      - SEC_RULE_ENGINE=On
-      - BLOCKING_PARANOIA=2
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/usr/local/openresty/nginx/conf/nginx.conf:ro
+      - ./blocked_ips.conf:/etc/nginx/blocked_ips.conf:rw
+    restart: unless-stopped
 
 networks:
   juice-net:
