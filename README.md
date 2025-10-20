@@ -2,12 +2,12 @@
 
 This project simulates a botnet performing a Distributed Denial of Service (DDoS) attack in a controlled environment, targeting OWASP Juice Shop as the victim application. Using Locust, we simulate multiple compromised machines (bots) in the botnet, each contributing to the DDoS attack. The demonstration includes both an unprotected setup and a protected version using a simplified Web Application Firewall (WAF), showing how automated attacks can be mitigated in real-world scenarios.
 
-## Demo Video
-The first video shows how the simulated botnet overwhelms the target application when no WAF protection is in place.
+## Demo Videos
+The first video shows how the simulated botnet overwhelms the target application when no WAF protection is in place:
 
 [▶️ Watch Demo Video of vulnerable application](https://youtu.be/Pp-1xalnz6Y)
 
-The video below shows the result of our attack with the WAF activated
+The video below shows the result of our attack with the WAF activated:
 
 [▶️ Watch Demo Video with WAF activated](https://youtu.be/K2kQapMitAQY) 
 
