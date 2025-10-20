@@ -68,7 +68,7 @@ The Docker container dashboard can be used to monitor the impact of the botnet a
 ## Part 2: Web Application Firewall Protection Setup
 
 ### Starting the Protected Setup
-The protected setup uses docker-compose to run both Juice Shop and a simplified WAF. This WAF focuses specifically on bot detection and mitigation, demonstrating core concepts of application-layer filtering and protection.
+The protected setup uses docker-compose to run both Juice Shop and a simplified WAF. This WAF focuses specifically on bot detection and mitigation, demonstrating core concepts of application-layer filtering and protection. This approach utilizes docker networks to bind juice-shop behind the WAF and open the WAF to Locust on a separate net to have the bot traffic look like its coming from a different outside entity.
 
 1. Create the Docker network so the WAF can redirect to the web app:
 ```bash
