@@ -73,6 +73,7 @@ The protected setup uses docker-compose to run both Juice Shop and a simplified 
 1. Create the Docker network so the WAF can redirect to the web app:
 ```bash
 docker network create juice-net
+docker network create attack-net --subnet=192.168.99.0/24
 ```
 
 2. Start the protected setup:

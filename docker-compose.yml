@@ -1,4 +1,6 @@
+
 services:
+  # Protected instance behind WAF
   juice-shop:
     image: bkimminich/juice-shop
     container_name: juice-shop-waf
@@ -9,19 +11,34 @@ services:
         limits:
           memory: 2G
     restart: unless-stopped
-    
+
   waf:
     image: openresty/openresty:alpine
     container_name: waf
     networks:
       - juice-net
+      - attack-net
     ports:
       - "8080:80"
     volumes:
       - ./nginx.conf:/usr/local/openresty/nginx/conf/nginx.conf:ro
-      - ./blocked_ips.conf:/etc/nginx/blocked_ips.conf:rw
+    restart: unless-stopped
+
+  locust:
+    image: locustio/locust
+    container_name: locust
+    networks:
+      attack-net:
+        ipv4_address: 192.168.99.10
+    volumes:
+      - ./locustfile.py:/mnt/locust/locustfile.py
+    ports:
+      - "8090:8089"
+    command: -f /mnt/locust/locustfile.py
     restart: unless-stopped
 
 networks:
   juice-net:
+    external: true
+  attack-net:
     external: true
