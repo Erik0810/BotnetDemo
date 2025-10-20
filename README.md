@@ -5,11 +5,11 @@ This project simulates a botnet performing a Distributed Denial of Service (DDoS
 ## Demo Video
 The first video shows how the simulated botnet overwhelms the target application when no WAF protection is in place.
 
-[▶️ Watch Demo Video](https://youtu.be/Pp-1xalnz6Y)
+[▶️ Watch Demo Video of vulnerable application](https://youtu.be/Pp-1xalnz6Y)
 
 The video below shows the result of our attack with the WAF activated
 
-YT Video Placeholder
+[▶️ Watch Demo Video with WAF activated](https://youtu.be/K2kQapMitAQY) 
 
 ## Prerequisites
 
@@ -94,9 +94,8 @@ http://localhost:8080
 This should work normally as browser traffic is allowed.
 
 2. Run the botnet simulation:
-```bash
-locust -f locustfile.py --host http://localhost:8080
-```
+Access locust on port 8090:8089
+Direct traffic to http://waf:80
 
 The WAF will:
 1. Detect requests with python-requests in the User-Agent
